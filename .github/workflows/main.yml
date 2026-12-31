@@ -10,8 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: unzip -o HeyBroo_Step8_GeminiAI_Android.zip
+      - name: Unzip project and update Gemini model
+        run: |
+          unzip -o HeyBroo_Step8_GeminiAI_Android.zip
+          sed -i 's/gemini-2.0-flash/gemini-3.8-flash/g' HeyBruhh/app/src/main/java/com/heybruhh/assistant/GeminiClient.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
